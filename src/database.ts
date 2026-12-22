@@ -7,7 +7,11 @@ export const config: Knex.Config = {
   connection: {
     filename: env.DATABASE_URL,
   },
-  useNullAsDefault : true
+  useNullAsDefault : true,
+  migrations : {
+    extension : "ts",
+    directory : "./db/migrations"
+  }
 };
 
 export const setupKnex = knex(config);
