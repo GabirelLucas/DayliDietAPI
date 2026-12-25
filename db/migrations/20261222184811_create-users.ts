@@ -2,8 +2,8 @@ import type { Knex } from "knex";
 
 
 export async function up(knex: Knex): Promise<void> {
-  knex.schema.createTable("users", (table) => {
-    table.uuid("id").primary();
+  await knex.schema.createTable("users", (table) => {
+    table.uuid("id").primary().notNullable();
     table.text("name").notNullable();
     table.uuid("session_id").notNullable();
     table.timestamp("created_at").defaultTo(knex.fn.now()).notNullable();
@@ -12,6 +12,6 @@ export async function up(knex: Knex): Promise<void> {
 
 
 export async function down(knex: Knex): Promise<void> {
-  knex.schema.dropTable("users");
+  await knex.schema.dropTable("users");
 }
 
